@@ -347,3 +347,52 @@ html[lang="en"] .role-body dl { grid-template-columns: 96px 1fr; }
 html[lang="en"] .org-group { font-size: 13.5px; line-height: 1.35; }
 @media (max-width: 820px) { .nav a.lang { align-self: flex-start; margin-top: 10px; } }
 @media (max-width: 520px) { html[lang="en"] .role-body dl { grid-template-columns: 1fr; } }
+
+/* ---------- Photo update (Dec 2026) ---------- */
+[hidden] { display: none !important; }
+
+/* About: facts card in place of the photo grid */
+.facts {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 30px 32px; border-top: 4px solid var(--green);
+}
+.facts h3 { margin: 0 0 18px; color: var(--navy); font-family: var(--display); font-size: 20px; }
+.facts dl { margin: 0; display: grid; grid-template-columns: 88px 1fr; }
+.facts dt, .facts dd { padding: 13px 0; border-top: 1px solid var(--line); }
+.facts dt { color: var(--green); font-weight: 600; font-size: 14px; }
+.facts dd { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.6; }
+.facts dd small { color: var(--muted); font-size: 13px; }
+.facts dl > :nth-child(-n+2) { border-top: 0; padding-top: 0; }
+html[lang="en"] .facts dl { grid-template-columns: 100px 1fr; }
+
+/* Focus cards without photos */
+.focus-item div.body { padding: 30px 28px 32px; }
+.fnum { display: block; font-family: var(--display); font-size: 40px; line-height: 1; color: var(--green-2); margin-bottom: 18px; }
+
+/* Events: two-up grid while there are four photos */
+.gallery.two { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.gallery.two .event .ph { aspect-ratio: 3 / 2; }
+.event h3 { font-size: 18px; }
+.event p { line-height: 1.6; }
+
+/* Contact: place card in place of a photo */
+.place-card {
+  background: var(--navy); color: #fff; border-radius: var(--radius);
+  padding: 40px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px;
+}
+.place-card svg { width: 64px; height: 64px; margin-bottom: auto; }
+.place-card .eyebrow { color: var(--green-2); margin: 28px 0 6px; }
+.place-card b { font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 1.25; }
+.place-card p { margin: 6px 0 0; color: #c9d3e2; }
+
+@media (max-width: 820px) {
+  .gallery.two { grid-template-columns: 1fr; }
+  .place-card { min-height: 220px; padding: 32px 28px; }
+}
+@media (max-width: 520px) {
+  .facts { padding: 24px 20px; }
+  .facts dl { grid-template-columns: 1fr; }
+  .facts dt { padding-bottom: 0; }
+  .facts dd { border-top: 0; padding-top: 4px; }
+  .facts dl > :nth-child(2) { padding-top: 4px; }
+}

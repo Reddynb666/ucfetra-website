@@ -1,5 +1,6 @@
 // 图片位：把照片放进 images/ 文件夹，文件名与 data-src 一致，即自动替换占位框
 document.querySelectorAll('.ph[data-src]').forEach((el) => {
+  if (el.closest('[hidden]')) return; // 隐藏区块（人员、合作机构）不请求图片
   const src = el.dataset.src;
   const img = new Image();
   img.onload = () => {
